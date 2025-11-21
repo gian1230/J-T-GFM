@@ -1,0 +1,94 @@
+body {
+    font-family: 'Press Start 2P', cursive, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #333;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Contenedor principal del juego */
+#juego-contenedor {
+    width: 900px;
+    height: 200px;
+    border: 5px solid #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+/* HUD = nombre + puntuación */
+#hud {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: white;
+    font-size: 18px;
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+}
+
+/* PIXEL-BOT */
+#pixel-bot {
+    width: 50px;
+    height: 50px;
+    background: url('../img/pixelbot.png') no-repeat center center;
+    background-size: cover;
+    position: absolute;
+    bottom: 30px;
+    left: 50px;
+    z-index: 10;
+}
+
+/* Suelo */
+#suelo {
+    width: 100%;
+    height: 30px;
+    background: url('../img/suelo.png') repeat-x;
+    background-size: auto 30px;
+    position: absolute;
+    bottom: 0;
+    animation: moverSuelo 5s linear infinite;
+}
+
+@keyframes moverSuelo {
+    from { background-position-x: 0; }
+    to { background-position-x: -900px; }
+}
+
+/* Obstáculo */
+.obstaculo {
+    width: 30px;
+    height: 50px;
+    background: url('../img/obstaculo.png') no-repeat center center;
+    background-size: cover;
+    position: absolute;
+    bottom: 30px;
+    left: 900px;
+}
+
+/* Mensaje de juego */
+#mensaje-juego {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 1.2em;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 10px 20px;
+    border-radius: 5px;
+    z-index: 100;
+}
+/* Fondo normal */
+.fondo-normal {
+    background-color: #0056B3;
+}
+
+/* Fondo oscuro */
+.fondo-oscuro {
+    background-color: #001A33;
+}
